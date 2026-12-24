@@ -22,13 +22,6 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-
-      - name: Fix Gradle version
-        run: |
-          sed -i 's/gradle-9.2.1-bin.zip/gradle-8.13-bin.zip/' gradle/wrapper/gradle-wrapper.properties
-
       - name: Build APK
         run: |
           chmod +x gradlew
